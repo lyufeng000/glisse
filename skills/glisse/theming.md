@@ -27,6 +27,7 @@ In JSX, custom properties go in `style` with a cast:
 | `--lg-glass-dispersion` | How far the rim splits colours. 0 turns it off. |
 | `--lg-glass-zoom` | Over a picture, how much the glass magnifies it about its centre. 1 by default. `Glass` only. |
 | `--lg-rim-shine` | How bright the light on the rim is, from 0 to 1. |
+| `--lg-corner-shape` | The shape of every corner: `round`, the default, or `squircle`. |
 
 ## Stretch and squash
 
@@ -45,6 +46,22 @@ It reaches everything that answers a press this way: `Button`, `Toolbar`, `Stepp
 }
 ```
 
+## Corners
+
+Corners are round. For squircles, set `--lg-corner-shape` to `squircle`, on `:root` for the whole app or on any ancestor for what's inside:
+
+```css
+:root {
+  --lg-corner-shape: squircle;
+}
+```
+
+The glass's edge, the light on its rim and its bend follow the shape. For one piece of glass, set CSS's `corner-shape` on it instead.
+
+- It works in Chrome and Edge 139 and Safari 27.3. Other browsers keep corners round, so it's safe to set everywhere.
+- Set it in a stylesheet. Glass reads its shape when it's drawn, and takes a later change only when it next renders or changes size.
+- Don't fake a squircle with `clip-path` or a mask: the rim's light and the shadow are cut off with it.
+
 ## Refraction
 
 Glass bends what's behind it. To turn that off, put `data-glisse-refraction="off"` on any ancestor, `<html>` for the whole app:
@@ -62,7 +79,8 @@ In Chromium, bending is most of what glass costs. Turn it off for a page with a 
 | Property | What it sets |
 | --- | --- |
 | `--lg-fill` | The accent colour of filled buttons and sliders. |
-| `--lg-on` | A switch's colour when on. |
+| `--lg-on` | A switch's track when on. |
+| `--lg-off` | A switch's track when off. |
 | `--lg-destructive` | The colour of destructive actions. |
 | `--lg-foreground` | Text and icons on glass. |
 
